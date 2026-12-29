@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><base href="src/"><link rel="stylesheet" href="style.css"><main id="game"></main><dialog id="modal"></dialog><script src="config.js"></script><script src="story.js"></script><script src="game.js"></script><script>
+let assert=(b,t)=>{if(!b)throw Error(t+' scene '+s.id)},hit=k=>{let b=$( (modal.open?'dialog ':'footer ')+'[data-k="'+k+'"]')||$('header [data-k="'+k+'"]')||$('.spot[data-k="'+k+'"]');assert(b,k);b.click()},seq=t=>t.split(' ').filter(Boolean).forEach(hit)
+try{
+if(location.search){go(+location.search.slice(1));if([4,8,15].includes(s.id))hit('fast')}
+else{
+let old=sessionStorage.zoya; s=fresh();render(); hit('line');assert(JSON.parse(sessionStorage.zoya).line===1,'save');document.onclick({target:document.querySelector('footer button'),detail:2});assert(s.line===1,'double')
+for(let path of [['pick0','clip1 clip0 clip2','pick1','pick0 end reaction reaction','pick1 pick0','pick2','tab1 all','intent0 color2 light','cool rotate zoom pick2 reaction reaction','ev0 ev1 ev2 ev3','pick0','both reaction reaction','tool2 choose2','open pick0 end reaction reaction'],Array(14).fill('skip')]){
+s=fresh();render()
+path.forEach((t,i)=>{assert(s.id===i+1,'step');if([1,8,14].includes(s.id)){seq('line offer close');assert(s.line===1,'dialog')}
+hit('fast');if(t==='skip'&&[10,13].includes(s.id))hit('next');else{seq(t);if(t!=='skip'||i===3||i===13){if(t==='skip')seq('reaction reaction');hit('next')}}})
+assert(s.id===15,'end');seq('egg fast theme0 theme1 theme2 theme3');assert(s.x.egg&&draft().includes('свой вопрос'),'gift')
+}
+go(10);seq('fast ev0 fast pick1 end reaction reaction next');assert(s.id===10&&!s.returnTo,'return')
+for(let i=0;i<3;i++){for(let id of [4,6]){go(id);seq('fast pick'+i);assert(s.a[id]===i,'choice')}
+for(let j=0;j<3;j++){go(8);seq('fast intent'+i+' color'+j+' light');assert(s.a[8].join()===[i,j].join(),'candle')}}
+go(13);seq('fast tool0 choose0 tool1 choose1 tool1 choose1');assert(s.a.tool==null,'tool')
+go(15);confirm=()=>true;seq('fast reset');assert(s.id===1&&!Object.keys(s.a).length,'reset')
+assert(!link('x'),'empty');config.telegramUsername='@'+'A'.repeat(8);let q='Я & +\nТест';assert(link(q)==='https://t.me/'+'A'.repeat(8)+'?text='+encodeURIComponent(q),'link');config.telegramUsername=null
+sessionStorage.zoya=old;document.body.innerHTML='TEST_OK'
+}}catch(e){document.body.innerHTML='TEST_FAIL '+e.stack}
+</script>
+
+
