@@ -1,1 +1,1 @@
-const config={telegramUsername:null,displayName:'Зоя',portrait:null,services:['Карты','Руны','Программные свечи','Восковые отливки'],consultationFormat:null,duration:null,price:null,analyticsEnabled:false}
+const config={telegramUsername:'zoyas2020',displayName:'Зоя',portrait:null,services:['Карты Таро','Руны','Программные свечи','Восковые отливки'],consultationFormat:null,duration:null,price:null,analyticsEnabled:false}

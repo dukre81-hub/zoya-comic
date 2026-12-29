@@ -11,3 +11,4 @@ main{grid-template-columns:minmax(0,1fr)}header,label,footer,article,progress{mi
 .sms{position:absolute;bottom:17%;left:5%;max-width:min(43ch,70%);padding:9px 14px;border-radius:15px 15px 15px 2px;background:#d8fff6;color:#151128;box-shadow:0 5px 22px #18102377;animation:appear .25s}
 @media(max-width:700px),(max-height:500px){.wide .sms{display:none}.sms{bottom:20%;font-size:17px;max-width:95%}}
 @media(max-aspect-ratio:4/5){mark{width:100%;font-size:17px;top:27%}}
+.gift{margin:18px auto;padding:20px;background:#fff7e8;border:3px double #f7bc58;border-radius:16px;color:#552d64;font:22px/1.35 Georgia}section textarea{min-height:190px}section label{display:block;margin:16px auto 0}section output{padding:6px}section .primary{margin:12px auto}footer:has(section){max-height:65dvh}footer:has(section) section{padding-bottom:24px}dialog[open] [data-k=close]{position:sticky;top:0}button{overflow-wrap:anywhere}
