@@ -1,1 +1,1 @@
-const config={telegramUsername:'zoyas2020',displayName:'Зоя',portrait:null,services:['Карты Таро','Руны','Программные свечи','Восковые отливки'],consultationFormat:null,duration:null,price:null,analyticsEnabled:false}
+const config={maxUrl:'https://max.ru/u/f9LHodD0cOIokrmmxzb-cUgW5DgyMneHO3YTvANnMk3jW14mDxiVBs2y50Y',displayName:'Зоя',portrait:null,services:['Карты Таро','Руны','Программные свечи','Восковые отливки'],consultationFormat:null,duration:null,price:null,analyticsEnabled:false}

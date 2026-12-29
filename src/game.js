@@ -17,12 +17,12 @@ const readings=['Что происходит между нами?','Что я н
 function draft(){let {theme:t,tool:i,8:n}=s.a
 return ['Зоя, здравствуйте! Я прочитала историю Анжелы и Кеши.',t==null?'':t===4?themes[t]+'.':'Моя тема — '+themes[t].toLowerCase()+'.',n==null?'':needs[n]+'.',i==null?'':'Мне интересны '+services[i].toLowerCase()+'.','Подскажите, как проходит индивидуальная консультация, сколько она стоит и когда можно записаться?'].filter(Boolean).join('\n')}
 function offer(){let {theme:t,8:n}=s.a
-return '<section>'+B('jump','Написать Зое в Telegram ↓','gold')+'<b>Зоя</b>'+(n==null?'':note('Ты выбрала «'+needs[n]+'». Давай начнём с этого.'))+note('Выбери конверт с вопросом для себя')+row('theme',themes.map(x=>'✉ '+x),t)+(t==null?'':'<div class="gift">'+(t===0?note('Иногда мы так долго пытаемся понять, что чувствует другой человек, что забываем спросить себя, как нам рядом с ним.'):'')+note(questions[t])+'— Зоя</div>'+B('question','Скопировать вопрос')+B('download','Сохранить карточку'))+
+return '<section>'+B('jump','Написать Зое в MAX ↓','gold')+'<b>Зоя</b>'+(n==null?'':note('Ты выбрала «'+needs[n]+'». Давай начнём с этого.'))+note('Выбери конверт с вопросом для себя')+row('theme',themes.map(x=>'✉ '+x),t)+(t==null?'':'<div class="gift">'+(t===0?note('Иногда мы так долго пытаемся понять, что чувствует другой человек, что забываем спросить себя, как нам рядом с ним.'):'')+note(questions[t])+'— Зоя</div>'+B('question','Скопировать вопрос')+B('download','Сохранить карточку'))+
 '<h2>Давай разберём твою ситуацию вместе</h2>'+note('Я Зоя. Работаю с картами Таро, рунами, программными свечами и восковыми отливками. На консультации обсудим твою историю и возможные шаги.')+note('Можно просто написать «Зоя, я запуталась. Помогите разобраться». Выбирать услугу заранее не обязательно.')+
-'<label>Твой черновик для @zoyas2020<textarea aria-label="Сообщение Зое"></textarea></label>'+P('send','Зоя, я хочу разобрать свою ситуацию ↗')+note('Откроется личный чат в Telegram. Отправляешь сообщение только ты.')+B('copy','Скопировать сообщение')+'<output role="status"></output>'+note('Кеша · И напиши ей сразу. А то я знаю, чем заканчиваются эти ваши «сначала сама попробую».')+B('reset','Пройти ещё раз')+'</section>'}
+'<label>Твой черновик для Зои<textarea aria-label="Сообщение Зое"></textarea></label>'+note('Скопируй текст, открой чат с Зоей в MAX и вставь сообщение.')+B('copy','Скопировать сообщение')+'<output role="status"></output>'+P('send','Написать Зое в MAX ↗')+note('Кеша · И напиши ей сразу. А то я знаю, чем заканчиваются эти ваши «сначала сама попробую».')+B('reset','Пройти ещё раз')+'</section>'}
 function download(){
 let canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350
-let c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#191328');g.addColorStop(1,'#552d64');c.fillStyle=g;c.fillRect(0,0,1080,1350);c.strokeStyle=c.fillStyle='#f7bc58';c.lineWidth=3;c.strokeRect(50,50,980,1250);c.textAlign='center';c.font='48px Georgia';c.fillText('✦   Вопрос от Зои   ✦',540,240);c.font='62px Georgia';c.fillStyle='#fff7e8';let lines=[''];for(let w of questions[s.a.theme].split(' ')){if(c.measureText(lines.at(-1)+w).width>850)lines.push('');lines[lines.length-1]+=w+' '}lines.forEach((l,i)=>c.fillText(l.trim(),540,690+(i-(lines.length-1)/2)*84));c.font='40px Georgia';c.fillStyle='#63ddd0';c.fillText('@zoyas2020',540,1160);let a=document.createElement('a');a.download='Zoya.png';a.href=canvas.toDataURL();a.click()}
+let c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#191328');g.addColorStop(1,'#552d64');c.fillStyle=g;c.fillRect(0,0,1080,1350);c.strokeStyle=c.fillStyle='#f7bc58';c.lineWidth=3;c.strokeRect(50,50,980,1250);c.textAlign='center';c.font='48px Georgia';c.fillText('✦   Вопрос от Зои   ✦',540,240);c.font='62px Georgia';c.fillStyle='#fff7e8';let lines=[''];for(let w of questions[s.a.theme].split(' ')){if(c.measureText(lines.at(-1)+w).width>850)lines.push('');lines[lines.length-1]+=w+' '}lines.forEach((l,i)=>c.fillText(l.trim(),540,690+(i-(lines.length-1)/2)*84));c.font='40px Georgia';c.fillStyle='#63ddd0';c.fillText('Зоя  ·  Ведьма на минималках',540,1160);let a=document.createElement('a');a.download='Zoya.png';a.href=canvas.toDataURL();a.click()}
 function task(id,x,a){
 let d=story[id-1],i=x.pick,h='',done=i!=null
 if(id===15)return offer()+B('egg','Что снится Кеше?')
@@ -42,7 +42,7 @@ case 13:h=row('tool',services,a.tool)+note('Можно написать свои
 default:done=true}
 return h+(done?P(d.reaction.length?'react':'next',d.reaction.length?({4:'Что сказала Анжела?',5:'Подсмотреть её расклад',7:'А что выпало Анжеле?',11:'Начать разговор',12:'Что поняла Анжела?'}[id]||'Продолжить →'):d.nextLabel+' →'):B('skip','Пропустить задание','quiet'))
 }
-function link(t){let u=(config.telegramUsername||'').replace(/^@/,'');return /^[a-z0-9_]+$/i.test(u)?'https://t.me/'+u+'?text='+encodeURIComponent(t):''}
+
 function track(name,source='story'){if(config.analyticsEnabled)dispatchEvent(new CustomEvent(name,{detail:{scene:s.id,source}}))}
 function save(){try{sessionStorage.zoya=JSON.stringify(s)}catch{}}
 function go(id){if(ctx){ctx.close();ctx=null}Object.assign(s,{id,line:0,x:{}});track('scene_view');render()}
@@ -93,7 +93,7 @@ if(k==='reset'){if(confirm('Начать историю заново?')){modal.c
 if(k==='theme'){if(edited!=null&&!confirm('Обновить черновик по выбранной теме? Ваши правки в нём заменятся.'))return;a.theme=i;edited=undefined;save();render();if(modal.open)showOffer();$('dialog[open] .gift,main .gift')?.scrollIntoView({block:'nearest'});return}
 if(['question','copy','send'].includes(k)){
 let area=el.closest('section').querySelector('textarea'),t=k==='question'?questions[a.theme]:area.value,out=el.closest('section').querySelector('output')
-if(k==='send'&&link(t)){track('telegram_click');window.open(link(t),'_blank','noopener');return}
+if(k==='send'){track('max_click');window.open(config.maxUrl,'_blank','noopener');return}
 try{await navigator.clipboard.writeText(t);out.textContent='Скопировано';track('copy_message')}catch{out.innerHTML='Выделенный текст можно скопировать вручную<textarea readonly></textarea>';out.lastChild.value=t;out.lastChild.select()}return}
 if(k==='sound'){s.sound=!s.sound;tone();save();el.textContent=s.sound?'♫ Вкл':'♫ Выкл';return}
 if(k==='back'){if(x.reacting){if(x.r)x.r--;else x.reacting=false;return render()}if(s.line>0){s.line--;return render()}return go(Math.max(1,id-1))}

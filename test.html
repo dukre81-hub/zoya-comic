@@ -8,7 +8,7 @@ for(let skip of [false,true]){
 s=fresh();render()
 for(let id=1;id<=15;id++){
 assert(s.id===id,'step')
-if([1,8,14].includes(id)){seq('offer send close');assert(url.startsWith('https://t.me/zoyas2020?text=')&&s.id===id,'offer')}
+if([1,8,14].includes(id)){seq('offer send close');assert(url==='https://max.ru/u/f9LHodD0cOIokrmmxzb-cUgW5DgyMneHO3YTvANnMk3jW14mDxiVBs2y50Y'&&s.id===id,'offer')}
 if(skip)hit('fast');else for(let j=0;j<story[id-1].lines.length;j++)hit('line')
 if(id===15)break
 if(s.id!==id)continue
@@ -19,8 +19,8 @@ if(s.id===id&&find('react'))hit('react')
 for(let j=0;j<10&&s.id===id&&find('reaction');j++)hit('reaction')
 }
 assert(s.id===15&&find('send'),'final')
-if(!skip){seq('theme0 theme1 theme2 theme3 theme4 theme0 send');let t=new URL(url).searchParams.get('text');assert(t.includes(needs[0])&&t.includes('карты таро')&&t.includes('отношения'),'draft')}
-let q='Зоя & я + ты\nВопрос';$('textarea').value=q;hit('send');assert(url==='https://t.me/zoyas2020?text='+encodeURIComponent(q),'url')
+if(!skip){seq('theme0 theme1 theme2 theme3 theme4 theme0 send');let t=$('textarea').value;assert(t.includes(needs[0])&&t.includes('карты таро')&&t.includes('отношения'),'draft')}
+let q='Зоя & я + ты\nВопрос';$('textarea').value=q;hit('send');assert(url==='https://max.ru/u/f9LHodD0cOIokrmmxzb-cUgW5DgyMneHO3YTvANnMk3jW14mDxiVBs2y50Y'&&$('textarea').value===q,'url')
 confirm=()=>true;hit('reset');assert(s.id===1,'reset')
 }
 for(let i=0;i<4;i++)for(let j=0;j<3;j++){go(9);seq('fast intent'+i+' color'+j+' light');assert(s.x.lit&&document.body.innerText.includes(tags[i]),'light')}
